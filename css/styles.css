@@ -448,3 +448,23 @@ input[type=range]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 
   .wa-widget { right: 16px; bottom: 16px; }
   .call-fab { left: 16px; bottom: 16px; }
 }
+
+/* Respuestas rápidas del widget como enlaces + botón directo */
+.wa-quick a { font-size: .78rem; background: #fff; border: 1px solid #cfe9d6; color: #075e54; padding: 6px 10px; border-radius: 999px; cursor: pointer; text-decoration: none; }
+.wa-quick a:hover { background: #dcf8c6; }
+.wa-direct { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 0 14px 14px; padding: 11px 14px; border-radius: 12px; background: var(--wa); color: #fff !important; font-weight: 700; font-size: .88rem; text-decoration: none; }
+.wa-direct:hover { background: #1ebe5a; }
+.wa-direct svg { width: 20px; height: 20px; }
+
+/* Ventana de llamada (computadora) */
+.call-box { position: fixed; inset: 0; z-index: 300; background: rgba(10, 20, 6, .55); display: grid; place-items: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity .2s; }
+.call-box.open { opacity: 1; pointer-events: auto; }
+.call-card { position: relative; width: 100%; max-width: 380px; background: #fff; border-radius: 22px; padding: 30px 28px 24px; text-align: center; box-shadow: 0 30px 80px rgba(0,0,0,.35); transform: translateY(10px) scale(.97); transition: transform .2s; }
+.call-box.open .call-card { transform: none; }
+.call-x { position: absolute; top: 10px; right: 14px; border: 0; background: none; font-size: 1.7rem; line-height: 1; color: #777; cursor: pointer; }
+.call-k { margin: 0; font-family: var(--font-head); font-weight: 800; font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--green, #41781d); }
+.call-num { display: block; margin: 6px 0 4px; font-family: var(--font-head); font-weight: 800; font-size: 2rem; color: #141414; text-decoration: none; }
+.call-s { margin: 0 0 18px; color: #666; font-size: .9rem; }
+.call-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.call-actions .btn { flex: 1 1 140px; justify-content: center; }
+.call-tel { display: inline-block; margin-top: 14px; font-size: .85rem; color: #41781d; }

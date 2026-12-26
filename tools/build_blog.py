@@ -9,6 +9,7 @@ Para agregar un artículo nuevo: copia un bloque de POSTS (en tools/posts.py),
 cambia slug, título, descripción y contenido, y vuelve a ejecutar el script.
 """
 import html
+import urllib.parse
 import json
 import os
 import sys
@@ -170,6 +171,7 @@ def build_post(p):
     related = [x for x in POSTS if x["slug"] != p["slug"]][:3]
     toc = "".join(f'<li><a href="#{a}">{html.escape(t)}</a></li>' for a, t in p["toc"])
     wa_msg = html.escape(p["wa"])
+    wa_msg_url = urllib.parse.quote(p["wa"])
     out = head(p["seo_title"], p["description"], url, "\n".join(blocks), og_type="article")
     out += f"""
 <section class="article-hero">
@@ -187,11 +189,11 @@ def build_post(p):
     {p["body"]}
     {faq_html}
     <div class="callout"><strong>¿Necesitas ayuda profesional?</strong><p style="margin:.4em 0 1em">En Anthox PTY atendemos casas, apartamentos y negocios en toda la Ciudad de Panamá y Panamá Oeste. Cotiza gratis y sin compromiso.</p>
-      <a class="btn btn-wa" href="#" data-wa="{wa_msg}">{WA_SVG} Escribir por WhatsApp</a></div>
+      <a class="btn btn-wa" href="https://wa.me/50760257644?text={wa_msg_url}" target="_blank" rel="noopener" data-wa="{wa_msg}">{WA_SVG} Escribir por WhatsApp</a></div>
   </article>
   <aside class="sidebar">
     <div class="side-card dark"><h3>Cotización gratis</h3><p style="color:#eef7e1">Respuesta en minutos por WhatsApp. Lunes a sábado, 7 am – 7 pm.</p>
-      <a class="btn btn-dark" href="#" data-wa="{wa_msg}" style="width:100%">Cotizar ahora</a>
+      <a class="btn btn-dark" href="https://wa.me/50760257644?text={wa_msg_url}" target="_blank" rel="noopener" data-wa="{wa_msg}" style="width:100%">Cotizar ahora</a>
       <p style="margin:12px 0 0;font-size:.9rem">o llama al <a href="tel:+50760257644" style="color:#fff;font-weight:700">+507 6025-7644</a></p></div>
     <div class="side-card"><h3>Artículos relacionados</h3><ul>{"".join(f'<li><a href="{r["slug"]}.html">{html.escape(r["title"])}</a></li>' for r in related)}</ul></div>
     <div class="side-card"><h3>Servicios</h3><ul><li><a href="../#servicios">Fumigación residencial</a></li><li><a href="../#servicios">Fumigación comercial</a></li><li><a href="../#servicios">Tratamiento de comején</a></li><li><a href="../#estimator">Cotizador en línea</a></li></ul></div>
@@ -233,7 +235,7 @@ def build_index():
     <div class="blog-grid">{"".join(card(p, i) for i, p in enumerate(POSTS))}</div>
     <div class="cta-band" style="margin-top:70px">
       <div><h2>¿Prefieres que lo resolvamos por ti?</h2><p>Cotiza tu fumigación en Ciudad de Panamá en minutos.</p></div>
-      <a class="btn btn-dark" href="#" data-wa="Hola Anthox PTY, leí su blog y quiero cotizar una fumigación.">Hablar por WhatsApp</a>
+      <a class="btn btn-dark" href="https://wa.me/50760257644?text=Hola%20Anthox%20PTY%2C%20le%C3%AD%20su%20blog%20y%20quiero%20cotizar%20una%20fumigaci%C3%B3n." target="_blank" rel="noopener" data-wa="Hola Anthox PTY, leí su blog y quiero cotizar una fumigación.">Hablar por WhatsApp</a>
     </div>
   </div>
 </section>

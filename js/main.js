@@ -11,12 +11,21 @@
   function waLink(text) {
     return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(text);
   }
-  function openWA(text) {
-    window.open(waLink(text), "_blank", "noopener");
+  function trackWA() {
     // Evento para Google Analytics 4 / Tag Manager si está instalado
     if (window.gtag) window.gtag("event", "whatsapp_click", { event_category: "contacto" });
     if (window.dataLayer) window.dataLayer.push({ event: "whatsapp_click" });
   }
+  // Abre WhatsApp. Si el navegador bloquea la ventana nueva (bloqueador de
+  // pop-ups, navegador dentro de apps, visor de archivos) abre en la misma pestaña.
+  function openWA(text) {
+    var url = waLink(text), win = null;
+    trackWA();
+    try { win = window.open(url, "_blank"); } catch (err) { win = null; }
+    if (win) { try { win.opener = null; } catch (err) {} }
+    else { window.location.href = url; }
+  }
+  var PHONE_TXT = "+507 " + WA_NUMBER.slice(3, 7) + "-" + WA_NUMBER.slice(7);
   var $ = function (s, c) { return (c || document).querySelector(s); };
   var $$ = function (s, c) { return Array.prototype.slice.call((c || document).querySelectorAll(s)); };
 
@@ -200,11 +209,74 @@
     });
   });
 
-  // ---- Cualquier botón con data-wa abre WhatsApp ----
+  // ---- Cualquier elemento con data-wa abre WhatsApp ----
+  // Los enlaces <a> llevan su href real a wa.me (funcionan aunque falle el JS);
+  // los botones usan openWA().
+  function linkifyWA(root) {
+    $$("a[data-wa]", root).forEach(function (a) {
+      a.href = waLink(a.getAttribute("data-wa"));
+      a.target = "_blank";
+      a.rel = "noopener";
+    });
+  }
+  linkifyWA(document);
   document.addEventListener("click", function (e) {
     var b = e.target.closest("[data-wa]");
-    if (b) { e.preventDefault(); openWA(b.getAttribute("data-wa")); }
+    if (!b) return;
+    if (b.tagName === "A") { trackWA(); return; } // navegación nativa del enlace
+    e.preventDefault();
+    openWA(b.getAttribute("data-wa"));
   });
+
+  // ---- Botones de llamar ----
+  // En el celular el enlace tel: abre el marcador directamente. En una
+  // computadora (sin marcador) se muestra el número para copiarlo o escribir por WhatsApp.
+  var isDesktop = window.matchMedia && window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+  var callBox = null;
+  function copyText(txt, done) {
+    if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(txt).then(done, done); return; }
+    var t = document.createElement("textarea");
+    t.value = txt; t.setAttribute("readonly", ""); t.style.position = "fixed"; t.style.opacity = "0";
+    document.body.appendChild(t); t.select();
+    try { document.execCommand("copy"); } catch (err) {}
+    document.body.removeChild(t); done();
+  }
+  function showCallBox() {
+    if (!callBox) {
+      callBox = document.createElement("div");
+      callBox.className = "call-box";
+      callBox.setAttribute("role", "dialog");
+      callBox.setAttribute("aria-label", "Llamar a " + BRAND);
+      callBox.innerHTML =
+        '<div class="call-card"><button class="call-x" type="button" aria-label="Cerrar">×</button>' +
+        '<p class="call-k">Llámanos</p><a class="call-num" href="tel:+' + WA_NUMBER + '" data-direct>' + PHONE_TXT + '</a>' +
+        '<p class="call-s">Lun–Sáb 7:00 am – 7:00 pm · Ciudad de Panamá</p>' +
+        '<div class="call-actions"><button class="btn btn-primary call-copy" type="button">Copiar número</button>' +
+        '<a class="btn btn-wa" data-wa="Hola ' + BRAND + ', quiero información sobre sus servicios de fumigación.">WhatsApp</a></div>' +
+        '<a class="call-tel" href="tel:+' + WA_NUMBER + '" data-direct>Llamar desde este equipo →</a></div>';
+      document.body.appendChild(callBox);
+      linkifyWA(callBox);
+      callBox.addEventListener("click", function (e) {
+        if (e.target === callBox || e.target.closest(".call-x")) callBox.classList.remove("open");
+      });
+      $(".call-copy", callBox).addEventListener("click", function () {
+        var btn = this;
+        copyText(PHONE_TXT, function () {
+          btn.textContent = "¡Número copiado!";
+          setTimeout(function () { btn.textContent = "Copiar número"; }, 2000);
+        });
+      });
+    }
+    callBox.classList.add("open");
+  }
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest('a[href^="tel:"]');
+    if (!a) return;
+    if (window.gtag) window.gtag("event", "phone_click", { event_category: "contacto" });
+    if (window.dataLayer) window.dataLayer.push({ event: "phone_click" });
+    if (isDesktop && !a.hasAttribute("data-direct")) { e.preventDefault(); showCallBox(); }
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && callBox) callBox.classList.remove("open"); });
 
   // ---- Widget flotante de WhatsApp ----
   function waIcon() {
@@ -221,17 +293,19 @@
       '<div class="wa-body"><div class="wa-msg">¡Hola! 👋 Somos <b>Anthox PTY</b>, control de plagas en Ciudad de Panamá.<time>ahora</time></div>' +
         '<div class="wa-msg">¿Qué plaga te está dando problemas? Cotiza gratis por aquí. 🐜🪳🐀<time>ahora</time></div></div>' +
       '<div class="wa-quick">' +
-        '<button type="button" data-wa="Hola, quiero cotizar una fumigación para mi casa/apartamento.">🏠 Fumigar mi casa</button>' +
-        '<button type="button" data-wa="Hola, necesito fumigación para mi negocio / local comercial.">🏢 Para mi negocio</button>' +
-        '<button type="button" data-wa="Hola, creo que tengo comején (termitas). ¿Pueden inspeccionar?">🪵 Comején</button>' +
-        '<button type="button" data-wa="Hola, necesito atención urgente por una plaga.">⚡ Urgente</button>' +
+        '<a data-wa="Hola, quiero cotizar una fumigación para mi casa/apartamento.">🏠 Fumigar mi casa</a>' +
+        '<a data-wa="Hola, necesito fumigación para mi negocio / local comercial.">🏢 Para mi negocio</a>' +
+        '<a data-wa="Hola, creo que tengo comején (termitas). ¿Pueden inspeccionar?">🪵 Comején</a>' +
+        '<a data-wa="Hola, necesito atención urgente por una plaga.">⚡ Urgente</a>' +
       '</div>' +
       '<form class="wa-input"><label class="sr-only" for="wa-text">Escribe tu mensaje</label>' +
         '<input id="wa-text" type="text" placeholder="Escribe tu mensaje…" autocomplete="off">' +
         '<button type="submit" aria-label="Enviar por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M2 21l21-9L2 3v7l15 2-15 2z"/></svg></button></form>' +
+      '<a class="wa-direct" data-wa="Hola ' + BRAND + ', quiero información sobre sus servicios de fumigación.">' + waIcon() + ' Abrir WhatsApp · ' + PHONE_TXT + '</a>' +
     '</div>' +
     '<button class="wa-fab" type="button" aria-label="Abrir chat de WhatsApp">' + waIcon() + '<span class="wa-badge">1</span></button>';
   document.body.appendChild(w);
+  linkifyWA(w);
 
   var fab = $(".wa-fab", w), badge = $(".wa-badge", w);
   function setOpen(o) { w.classList.toggle("open", o); if (o && badge) badge.remove(); if (o) setTimeout(function () { var i = $("#wa-text"); if (i && window.innerWidth > 640) i.focus(); }, 250); }
