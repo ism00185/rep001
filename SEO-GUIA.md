@@ -37,8 +37,8 @@ Crea/verifica tu perfil en **business.google.com**:
 - **Nombre:** “Anthox PTY Control de Plagas” (nombre real del negocio; no rellenar con palabras clave, Google lo penaliza).
 - **Categoría principal:** *Servicio de control de plagas*. Secundarias: *Servicio de control de termitas*, *Servicio de desinfección*, *Servicio de eliminación de roedores* (si aparecen).
 - **Tipo:** “Negocio de servicio a domicilio” → define **área de servicio**: Ciudad de Panamá, San Miguelito, Arraiján, La Chorrera, Panamá Pacífico (máx. 20).
-- **NAP idéntico en todas partes:** Nombre · Teléfono `+507 6761-9763` · Sitio web.
-- **Horario**, **botón de WhatsApp/mensajes** y **enlace de citas** → `https://wa.me/50767619763`.
+- **NAP idéntico en todas partes:** Nombre · Teléfono `+507 6025-7644` · Sitio web.
+- **Horario**, **botón de WhatsApp/mensajes** y **enlace de citas** → `https://wa.me/50760257644`.
 - **Servicios:** carga cada servicio con descripción (residencial, comercial, restaurantes, comején, roedores, mosquitos, chinches, desinfección).
 - **Fotos:** mínimo 15 al inicio (logo, técnicos con uniforme, vehículo rotulado, equipos, antes/después). Sube 2–3 fotos nuevas **cada semana**. Fotos tomadas en Panamá con el celular (geolocalizadas) ayudan.
 - **Publicaciones (Posts):** 1 por semana — ofertas, consejos (reutiliza los artículos del blog), temporada de dengue, etc.

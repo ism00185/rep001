@@ -5,7 +5,7 @@
   "use strict";
 
   // ---- Configuración del negocio (editar aquí) ----
-  var WA_NUMBER = "50767619763"; // +507 6761-9763
+  var WA_NUMBER = "50760257644"; // +507 6025-7644
   var BRAND = "Anthox PTY";
 
   function waLink(text) {

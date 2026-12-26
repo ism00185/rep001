@@ -19,7 +19,7 @@ from posts import POSTS  # noqa: E402
 SITE = "https://www.anthoxpty.com"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BLOG_DIR = os.path.join(ROOT, "blog")
-WA = "50767619763"
+WA = "50760257644"
 
 ICONS = {
     "drop": '<path d="M12 2c-3 4-6 7-6 11a6 6 0 0 0 12 0c0-4-3-7-6-11z"/><path d="M9 14a3 3 0 0 0 3 3"/>',
@@ -99,7 +99,7 @@ FOOTER = """</main>
       </div>
       <div><h4>Servicios</h4><ul><li><a href="../#servicios">Fumigación residencial</a></li><li><a href="../#servicios">Fumigación comercial</a></li><li><a href="../#servicios">Tratamiento de comején</a></li><li><a href="../#servicios">Control de mosquitos</a></li></ul></div>
       <div><h4>Blog</h4><ul>{blog_links}</ul></div>
-      <div><h4>Contacto</h4><ul><li>📍 Ciudad de Panamá, Panamá</li><li>📞 <a href="tel:+50767619763">+507 6761-9763</a></li><li>💬 <a href="https://wa.me/50767619763" target="_blank" rel="noopener">WhatsApp</a></li><li>🕖 Lun–Sáb 7:00 am – 7:00 pm</li></ul></div>
+      <div><h4>Contacto</h4><ul><li>📍 Ciudad de Panamá, Panamá</li><li>📞 <a href="tel:+50760257644">+507 6025-7644</a></li><li>💬 <a href="https://wa.me/50760257644" target="_blank" rel="noopener">WhatsApp</a></li><li>🕖 Lun–Sáb 7:00 am – 7:00 pm</li></ul></div>
     </div>
     <div class="footer-bottom"><span>© <span class="year">2026</span> Anthox PTY Control de Plagas.</span><span>Fumigación en Panamá · Control de plagas en Ciudad de Panamá</span></div>
   </div>
@@ -192,7 +192,7 @@ def build_post(p):
   <aside class="sidebar">
     <div class="side-card dark"><h3>Cotización gratis</h3><p style="color:#eef7e1">Respuesta en minutos por WhatsApp. Lunes a sábado, 7 am – 7 pm.</p>
       <a class="btn btn-dark" href="#" data-wa="{wa_msg}" style="width:100%">Cotizar ahora</a>
-      <p style="margin:12px 0 0;font-size:.9rem">o llama al <a href="tel:+50767619763" style="color:#fff;font-weight:700">+507 6761-9763</a></p></div>
+      <p style="margin:12px 0 0;font-size:.9rem">o llama al <a href="tel:+50760257644" style="color:#fff;font-weight:700">+507 6025-7644</a></p></div>
     <div class="side-card"><h3>Artículos relacionados</h3><ul>{"".join(f'<li><a href="{r["slug"]}.html">{html.escape(r["title"])}</a></li>' for r in related)}</ul></div>
     <div class="side-card"><h3>Servicios</h3><ul><li><a href="../#servicios">Fumigación residencial</a></li><li><a href="../#servicios">Fumigación comercial</a></li><li><a href="../#servicios">Tratamiento de comején</a></li><li><a href="../#estimator">Cotizador en línea</a></li></ul></div>
   </aside>
