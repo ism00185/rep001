@@ -57,7 +57,7 @@ def tee(color, logo=None, polo=False, back=False, text_color="#fff"):
         s += img(logo, 140, 80, 120, ISO_R)
         s += (f'<text x="200" y="228" text-anchor="middle" font-family="Montserrat" font-weight="900" font-size="34" fill="{text_color}" letter-spacing="1">ANTHOX</text>'
               f'<text x="200" y="256" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="11" fill="#7cb518" letter-spacing="3">CONTROL DE PLAGAS</text>'
-              f'<text x="200" y="300" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="17" fill="{text_color}">+507 6761-9763</text>'
+              f'<text x="200" y="300" text-anchor="middle" font-family="Montserrat" font-weight="700" font-size="17" fill="{text_color}">+507 6025-7644</text>'
               f'<text x="200" y="322" text-anchor="middle" font-family="Inter" font-size="12" fill="{text_color}" opacity=".8">anthoxpty.com</text>')
     elif polo:
         s += f'<path d="M146 30 L200 72 L166 96 L130 40 Z" fill="{d}"/><path d="M254 30 L200 72 L234 96 L270 40 Z" fill="{d}"/>'
@@ -111,7 +111,7 @@ def van():
             '<text x="240" y="110" font-family="Montserrat" font-weight="900" font-size="25" fill="#141414">FUMIGACIÓN Y</text>'
             '<text x="240" y="140" font-family="Montserrat" font-weight="900" font-size="25" fill="#41781d">CONTROL DE PLAGAS</text>'
             '<text x="242" y="166" font-family="Inter" font-weight="600" font-size="13.5" fill="#555">Hogares · Negocios · Restaurantes</text>'
-            '<text x="396" y="254" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="20" fill="#fff">WhatsApp +507 6761-9763</text>'
+            '<text x="396" y="254" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="20" fill="#fff">WhatsApp +507 6025-7644</text>'
             '<text x="242" y="190" font-family="Montserrat" font-weight="700" font-size="14" fill="#41781d">anthoxpty.com</text>'
             '</svg>')
 
@@ -187,7 +187,7 @@ page("", "", f'''
     <div class="eyebrow">Manual de identidad de marca · v1.0</div>
     <h1>Brand<br>Book</h1>
     <p class="lead">Guía oficial para el uso del logotipo, color, tipografía, tono de voz y aplicaciones de <b>Anthox PTY Control de Plagas</b>.</p>
-    <div class="cover-meta"><span>Ciudad de Panamá</span><span>2026</span><span>+507 6761-9763</span></div>
+    <div class="cover-meta"><span>Ciudad de Panamá</span><span>2026</span><span>+507 6025-7644</span></div>
   </div>
   <div class="cover-right"><div class="halo"></div><div class="logo-card"><img src="img/logo-original.jpg" alt="Logo Anthox PTY"></div></div>
 </div>''', dark=True, cls="cover-page")
@@ -380,12 +380,12 @@ page("07 · Aplicaciones", "Papelería", sechead("07", "Papelería corporativa",
   <div class="cards">
     <div class="bc front"><img src="img/logo-negativo.png"><div class="bc-pattern"></div></div>
     <div class="bc back"><div><b>Nombre Apellido</b><span>Gerente General</span></div>
-      <ul><li>📞 +507 6761-9763</li><li>💬 WhatsApp 6761-9763</li><li>🌐 anthoxpty.com</li><li>📍 Ciudad de Panamá</li></ul>
+      <ul><li>📞 +507 6025-7644</li><li>💬 WhatsApp 6025-7644</li><li>🌐 anthoxpty.com</li><li>📍 Ciudad de Panamá</li></ul>
       <img src="img/iso-color.png"><i></i></div>
     <p class="spec">Tarjeta 9 × 5 cm · cartulina 350 g laminado mate · frente con barniz UV selectivo en el logo.</p>
   </div>
   <div class="letter">
-    <div class="lh"><img src="img/logo-color.png"><div><b>Anthox PTY Control de Plagas</b><span>Ciudad de Panamá · +507 6761-9763 · anthoxpty.com</span></div></div>
+    <div class="lh"><img src="img/logo-color.png"><div><b>Anthox PTY Control de Plagas</b><span>Ciudad de Panamá · +507 6025-7644 · anthoxpty.com</span></div></div>
     <div class="ltitle">CONSTANCIA DE FUMIGACIÓN</div>
     <div class="lines">''' + "".join(f'<i style="width:{w}%"></i>' for w in (90, 96, 80, 94, 70, 88, 96, 60)) + '''</div>
     <div class="ltable">''' + "".join('<i></i>' for _ in range(9)) + '''</div>
@@ -437,7 +437,7 @@ page("", "", '''
 <div class="back">
   <div class="logo-card sm"><img src="img/logo-original.jpg" alt="Logo Anthox PTY"></div>
   <p>Este manual es una herramienta viva. Ante cualquier duda sobre el uso de la marca, consulta al equipo de Anthox PTY antes de producir una pieza.</p>
-  <div class="contact"><span>+507 6761-9763</span><span>anthoxpty.com</span><span>Ciudad de Panamá, Panamá</span></div>
+  <div class="contact"><span>+507 6025-7644</span><span>anthoxpty.com</span><span>Ciudad de Panamá, Panamá</span></div>
   <small>© 2026 Anthox PTY Control de Plagas · Manual de identidad v1.0</small>
 </div>''', dark=True, cls="cover-page")
 
