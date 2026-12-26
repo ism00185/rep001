@@ -26,3 +26,5 @@ Abre `index.html` en el navegador, o: `python3 -m http.server` y visita http://l
 
 ## Publicar
 Sube la carpeta a Netlify, Cloudflare Pages o GitHub Pages. Después sigue `SEO-GUIA.md`.
+
+**GitHub Pages:** mientras no exista el dominio, el sitio vive en https://ism00185.github.io/rep001/ (sin archivo `CNAME` y sin "Custom domain" en Settings → Pages). Al comprar el dominio se agrega `CNAME` con `www.anthoxpty.com` y los registros DNS.
