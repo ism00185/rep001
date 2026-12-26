@@ -111,8 +111,8 @@ def van():
             '<text x="240" y="110" font-family="Montserrat" font-weight="900" font-size="25" fill="#141414">FUMIGACIÓN Y</text>'
             '<text x="240" y="140" font-family="Montserrat" font-weight="900" font-size="25" fill="#41781d">CONTROL DE PLAGAS</text>'
             '<text x="242" y="166" font-family="Inter" font-weight="600" font-size="13.5" fill="#555">Hogares · Negocios · Restaurantes</text>'
-            '<text x="270" y="244" font-family="Montserrat" font-weight="800" font-size="26" fill="#fff">WhatsApp +507 6761-9763</text>'
-            '<text x="580" y="210" font-family="Montserrat" font-weight="700" font-size="15" fill="#fff">anthoxpty.com</text>'
+            '<text x="396" y="254" text-anchor="middle" font-family="Montserrat" font-weight="800" font-size="20" fill="#fff">WhatsApp +507 6761-9763</text>'
+            '<text x="242" y="190" font-family="Montserrat" font-weight="700" font-size="14" fill="#41781d">anthoxpty.com</text>'
             '</svg>')
 
 def tote():
@@ -189,7 +189,7 @@ page("", "", f'''
     <p class="lead">Guía oficial para el uso del logotipo, color, tipografía, tono de voz y aplicaciones de <b>Anthox PTY Control de Plagas</b>.</p>
     <div class="cover-meta"><span>Ciudad de Panamá</span><span>2026</span><span>+507 6761-9763</span></div>
   </div>
-  <div class="cover-right"><div class="halo"></div><img src="img/logo-negativo.png" alt=""></div>
+  <div class="cover-right"><div class="halo"></div><div class="logo-card"><img src="img/logo-original.jpg" alt="Logo Anthox PTY"></div></div>
 </div>''', dark=True, cls="cover-page")
 
 # 2 Índice
@@ -435,7 +435,7 @@ page("07 · Aplicaciones", "Digital", sechead("07", "Presencia digital", "Sitio 
 page("", "", '''
 <div class="cover-pattern"></div>
 <div class="back">
-  <img src="img/logo-negativo.png">
+  <div class="logo-card sm"><img src="img/logo-original.jpg" alt="Logo Anthox PTY"></div>
   <p>Este manual es una herramienta viva. Ante cualquier duda sobre el uso de la marca, consulta al equipo de Anthox PTY antes de producir una pieza.</p>
   <div class="contact"><span>+507 6761-9763</span><span>anthoxpty.com</span><span>Ciudad de Panamá, Panamá</span></div>
   <small>© 2026 Anthox PTY Control de Plagas · Manual de identidad v1.0</small>

@@ -343,3 +343,9 @@ figcaption b { display: block; font: 800 13.5px Montserrat; color: var(--ink); }
 .idphoto { margin: 12px auto 8px; }
 
 .idcard { height: 220px; }
+
+/* logo original en portada y contraportada */
+.logo-card { position: relative; background: #fff; border-radius: 36px; padding: 22px; box-shadow: 0 30px 70px rgba(0,0,0,.45); }
+.cover-right .logo-card img { width: 380px; filter: none; border-radius: 18px; }
+.logo-card.sm { border-radius: 26px; padding: 14px; margin-bottom: 30px; }
+.back .logo-card.sm img { width: 230px; margin: 0; border-radius: 12px; }
